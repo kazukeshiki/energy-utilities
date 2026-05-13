@@ -1,86 +1,584 @@
+# Energy & Utilities — Premium Animated Vanilla HTML
+
+Save as:
+
+`index.html`
+
+```html
 <!DOCTYPE html>
-<div class="chev">+</div>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>M-Files Energy & Utilities Demo</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --bg:#071019;
+  --surface:#0f172a;
+  --surface2:#132033;
+  --border:#24364f;
+  --text:#f8fafc;
+  --muted:#94a3b8;
+  --accent:#F5A623;
+  --accent2:#F97316;
+}
+
+* {
+  box-sizing:border-box;
+}
+
+html {
+  scroll-behavior:smooth;
+}
+
+body {
+  margin:0;
+  font-family:'Inter',sans-serif;
+  background:
+    radial-gradient(circle at top left, rgba(245,166,35,0.18), transparent 26%),
+    radial-gradient(circle at top right, rgba(249,115,22,0.08), transparent 20%),
+    var(--bg);
+  color:var(--text);
+}
+
+.container {
+  width:min(1180px, calc(100% - 32px));
+  margin:auto;
+  padding:42px 0 80px;
+}
+
+.hero {
+  position:relative;
+  overflow:hidden;
+  background:linear-gradient(145deg, rgba(15,23,42,0.98), rgba(19,32,51,0.96));
+  border:1px solid rgba(255,255,255,0.06);
+  border-radius:28px;
+  padding:42px;
+  margin-bottom:28px;
+  box-shadow:0 12px 30px rgba(0,0,0,0.35);
+}
+
+.hero::before {
+  content:"";
+  position:absolute;
+  width:280px;
+  height:280px;
+  border-radius:50%;
+  background:rgba(245,166,35,0.10);
+  top:-120px;
+  right:-80px;
+  filter:blur(10px);
+}
+
+.badge {
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  padding:10px 16px;
+  border-radius:999px;
+  background:rgba(245,166,35,0.12);
+  border:1px solid rgba(245,166,35,0.2);
+  color:#fdba74;
+  font-size:13px;
+  font-weight:700;
+  letter-spacing:0.08em;
+}
+
+.hero h1 {
+  font-size:clamp(34px, 6vw, 64px);
+  line-height:1;
+  margin:24px 0 18px;
+  max-width:820px;
+}
+
+.hero p {
+  color:var(--muted);
+  line-height:1.9;
+  max-width:780px;
+  font-size:17px;
+}
+
+.stats {
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:16px;
+  margin-top:34px;
+}
+
+.stat {
+  background:rgba(255,255,255,0.03);
+  border:1px solid rgba(255,255,255,0.06);
+  border-radius:18px;
+  padding:18px;
+}
+
+.stat h3 {
+  margin:0;
+  font-size:28px;
+}
+
+.stat p {
+  margin:8px 0 0;
+  color:var(--muted);
+  font-size:14px;
+}
+
+.progress-wrapper {
+  margin-bottom:26px;
+}
+
+.progress-label {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-bottom:10px;
+  color:var(--muted);
+  font-size:14px;
+}
+
+.track {
+  width:100%;
+  height:10px;
+  border-radius:999px;
+  overflow:hidden;
+  background:rgba(255,255,255,0.06);
+}
+
+.bar {
+  width:0%;
+  height:100%;
+  background:linear-gradient(90deg,var(--accent),var(--accent2));
+  transition:0.3s ease;
+}
+
+.grid {
+  display:grid;
+  gap:18px;
+}
+
+.card {
+  background:linear-gradient(180deg, rgba(15,23,42,0.98), rgba(19,32,51,0.95));
+  border:1px solid rgba(255,255,255,0.06);
+  border-radius:22px;
+  overflow:hidden;
+  transition:0.25s ease;
+  box-shadow:0 8px 24px rgba(0,0,0,0.28);
+}
+
+.card:hover {
+  transform:translateY(-2px);
+  border-color:rgba(245,166,35,0.26);
+}
+
+.header {
+  padding:28px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:18px;
+  cursor:pointer;
+}
+
+.left {
+  display:flex;
+  align-items:center;
+  gap:18px;
+}
+
+.num {
+  width:56px;
+  height:56px;
+  border-radius:18px;
+  background:linear-gradient(135deg,var(--accent),var(--accent2));
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:18px;
+  font-weight:800;
+  flex-shrink:0;
+}
+
+.header h2 {
+  margin:0;
+  font-size:clamp(20px,3vw,28px);
+}
+
+.meta {
+  margin-top:10px;
+  display:flex;
+  gap:10px;
+  flex-wrap:wrap;
+}
+
+.pill {
+  padding:8px 12px;
+  border-radius:999px;
+  background:rgba(245,166,35,0.12);
+  border:1px solid rgba(245,166,35,0.18);
+  color:#fdba74;
+  font-size:12px;
+  font-weight:700;
+}
+
+.chev {
+  font-size:34px;
+  color:var(--muted);
+  transition:0.25s ease;
+}
+
+.card.active .chev {
+  transform:rotate(45deg);
+}
+
+.content {
+  max-height:0;
+  overflow:hidden;
+  transition:max-height 0.45s ease;
+}
+
+.inner {
+  padding:0 28px 28px;
+  border-top:1px solid rgba(255,255,255,0.06);
+}
+
+.section {
+  margin-top:26px;
+}
+
+.section h3 {
+  color:#fdba74;
+  font-size:13px;
+  text-transform:uppercase;
+  letter-spacing:0.08em;
+  margin-bottom:12px;
+}
+
+.section p,
+.section li {
+  line-height:1.9;
+  color:#dbe4ff;
+}
+
+ul {
+  margin:0;
+  padding-left:22px;
+}
+
+.tip {
+  margin-top:22px;
+  padding:22px;
+  border-radius:18px;
+  background:rgba(245,166,35,0.08);
+  border:1px solid rgba(245,166,35,0.16);
+  color:#fde68a;
+  line-height:1.8;
+}
+
+.footer {
+  margin-top:34px;
+  text-align:center;
+  color:var(--muted);
+  font-size:14px;
+}
+
+@media(max-width:900px){
+  .stats {
+    grid-template-columns:repeat(2,1fr);
+  }
+}
+
+@media(max-width:640px){
+  .stats {
+    grid-template-columns:1fr;
+  }
+
+  .hero {
+    padding:24px;
+  }
+
+  .header {
+    padding:22px;
+  }
+
+  .inner {
+    padding:0 22px 22px;
+  }
+
+  .num {
+    width:48px;
+    height:48px;
+    border-radius:14px;
+  }
+
+  .chev {
+    font-size:28px;
+  }
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+
+<div class="hero">
+  <div class="badge">M-Files • Energy & Utilities</div>
+
+  <h1>Operational Document Intelligence For Critical Infrastructure</h1>
+
+  <p>
+    Demonstrate regulatory compliance, permit-to-work governance, asset-centric documentation, and field access control for energy and utilities organisations.
+  </p>
+
+  <div class="stats">
+    <div class="stat">
+      <h3>4</h3>
+      <p>Core Demo Segments</p>
+    </div>
+
+    <div class="stat">
+      <h3>70%</h3>
+      <p>Faster Audit Preparation</p>
+    </div>
+
+    <div class="stat">
+      <h3>24/7</h3>
+      <p>Operational Visibility</p>
+    </div>
+
+    <div class="stat">
+      <h3>ISO</h3>
+      <p>Compliance Ready</p>
+    </div>
+  </div>
 </div>
-<div class="content"><div class="inner">
-<div class="section"><h3>Objective</h3><p>Link asset records with operational documents and inspection history.</p></div>
-<div class="section"><h3>Talking Points</h3>
-<ul>
-<li>Show asset-centric document structure.</li>
-<li>Open inspection reports and P&IDs.</li>
-<li>Demonstrate clickable engineering drawings.</li>
-<li>Highlight lifecycle archiving.</li>
-</ul>
+
+<div class="progress-wrapper">
+  <div class="progress-label">
+    <span>Demo Progress</span>
+    <span id="progressText">0 / 4 Expanded</span>
+  </div>
+
+  <div class="track">
+    <div class="bar" id="progressBar"></div>
+  </div>
 </div>
-<div class="tip">This section resonates strongly with plant engineers and maintenance teams.</div>
-</div></div>
+
+<div class="grid">
+
+<div class="card">
+  <div class="header">
+    <div class="left">
+      <div class="num">1</div>
+      <div>
+        <h2>Regulatory Compliance</h2>
+        <div class="meta">
+          <div class="pill">REGULATORY</div>
+          <div class="pill">9 MIN</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="chev">+</div>
+  </div>
+
+  <div class="content">
+    <div class="inner">
+      <div class="section">
+        <h3>Objective</h3>
+        <p>
+          Demonstrate audit readiness and automated compliance lifecycle management.
+        </p>
+      </div>
+
+      <div class="section">
+        <h3>Talking Points</h3>
+        <ul>
+          <li>Generate audit packs instantly.</li>
+          <li>Show clause-to-document mapping.</li>
+          <li>Track mandatory review cycles.</li>
+          <li>Demonstrate escalation workflows.</li>
+        </ul>
+      </div>
+
+      <div class="tip">
+        Reference DOSH, OSHA, ISO, or NERC frameworks to establish industry credibility quickly.
+      </div>
+    </div>
+  </div>
 </div>
 
 <div class="card">
-<div class="header">
-<div class="left">
-<div class="num">3</div>
-<div>
-<h2>Permit To Work Control</h2>
-<div class="meta"><div class="pill">PTW</div><div class="pill">8 MIN</div></div>
-</div>
-</div>
-<div class="chev">+</div>
-</div>
-<div class="content"><div class="inner">
-<div class="section"><h3>Objective</h3><p>Prevent unsafe work by enforcing mandatory document validation.</p></div>
-<div class="section"><h3>Talking Points</h3>
-<ul>
-<li>Demonstrate linked permits and procedures.</li>
-<li>Block approvals when documents are expired.</li>
-<li>Show digital approvals and escalation trails.</li>
-<li>Archive permit history automatically.</li>
-</ul>
-</div>
-<div class="tip">Permit-to-work governance is usually the emotional impact moment during the demo.</div>
-</div></div>
+  <div class="header">
+    <div class="left">
+      <div class="num">2</div>
+      <div>
+        <h2>Asset Documentation Control</h2>
+        <div class="meta">
+          <div class="pill">ASSET DOCS</div>
+          <div class="pill">9 MIN</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="chev">+</div>
+  </div>
+
+  <div class="content">
+    <div class="inner">
+      <div class="section">
+        <h3>Objective</h3>
+        <p>
+          Link engineering assets with inspections, procedures, drawings, and operational history.
+        </p>
+      </div>
+
+      <div class="section">
+        <h3>Talking Points</h3>
+        <ul>
+          <li>Show asset-centric document relationships.</li>
+          <li>Open inspection records and P&ID drawings.</li>
+          <li>Demonstrate clickable equipment mapping.</li>
+          <li>Track lifecycle documentation automatically.</li>
+        </ul>
+      </div>
+
+      <div class="tip">
+        This section strongly resonates with plant engineers and maintenance teams.
+      </div>
+    </div>
+  </div>
 </div>
 
 <div class="card">
-<div class="header">
-<div class="left">
-<div class="num">4</div>
-<div>
-<h2>Field Access & Mobile Control</h2>
-<div class="meta"><div class="pill">FIELD ACCESS</div><div class="pill">7 MIN</div></div>
+  <div class="header">
+    <div class="left">
+      <div class="num">3</div>
+      <div>
+        <h2>Permit To Work Control</h2>
+        <div class="meta">
+          <div class="pill">PTW</div>
+          <div class="pill">8 MIN</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="chev">+</div>
+  </div>
+
+  <div class="content">
+    <div class="inner">
+      <div class="section">
+        <h3>Objective</h3>
+        <p>
+          Prevent unsafe work by enforcing mandatory document validation and approvals.
+        </p>
+      </div>
+
+      <div class="section">
+        <h3>Talking Points</h3>
+        <ul>
+          <li>Demonstrate linked permits and procedures.</li>
+          <li>Block approvals when documents are expired.</li>
+          <li>Show digital approvals and escalation trails.</li>
+          <li>Archive permit history automatically.</li>
+        </ul>
+      </div>
+
+      <div class="tip">
+        Permit-to-work governance is usually the strongest emotional impact moment during the demo.
+      </div>
+    </div>
+  </div>
 </div>
+
+<div class="card">
+  <div class="header">
+    <div class="left">
+      <div class="num">4</div>
+      <div>
+        <h2>Field Access & Mobile Control</h2>
+        <div class="meta">
+          <div class="pill">FIELD ACCESS</div>
+          <div class="pill">7 MIN</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="chev">+</div>
+  </div>
+
+  <div class="content">
+    <div class="inner">
+      <div class="section">
+        <h3>Objective</h3>
+        <p>
+          Ensure field teams always access the latest approved operational documents.
+        </p>
+      </div>
+
+      <div class="section">
+        <h3>Talking Points</h3>
+        <ul>
+          <li>Demonstrate offline sync capability.</li>
+          <li>Show superseded document warnings.</li>
+          <li>Capture field observations via mobile.</li>
+          <li>Synchronise updates in real time.</li>
+        </ul>
+      </div>
+
+      <div class="tip">
+        Emphasise remote-site reliability and operational safety improvements.
+      </div>
+    </div>
+  </div>
 </div>
-<div class="chev">+</div>
+
 </div>
-<div class="content"><div class="inner">
-<div class="section"><h3>Objective</h3><p>Ensure field teams always access the latest approved documents.</p></div>
-<div class="section"><h3>Talking Points</h3>
-<ul>
-<li>Demonstrate offline sync.</li>
-<li>Show superseded document warnings.</li>
-<li>Capture field observations with mobile devices.</li>
-<li>Synchronise updates in real time.</li>
-</ul>
-</div>
-<div class="tip">Emphasise remote-site reliability and operational safety improvements.</div>
-</div></div>
+
+<div class="footer">
+  Premium Energy & Utilities Demo • GitHub Pages Ready • Vanilla HTML
 </div>
 
 </div>
 
 <script>
-document.querySelectorAll('.card').forEach(card=>{
-const header=card.querySelector('.header');
-const content=card.querySelector('.content');
-header.addEventListener('click',()=>{
-card.classList.toggle('active');
-if(card.classList.contains('active')){
-content.style.maxHeight=content.scrollHeight+'px';
-}else{
-content.style.maxHeight=null;
+const cards = document.querySelectorAll('.card');
+const progressBar = document.getElementById('progressBar');
+const progressText = document.getElementById('progressText');
+
+function updateProgress() {
+  const activeCards = document.querySelectorAll('.card.active').length;
+  const totalCards = cards.length;
+
+  const percentage = (activeCards / totalCards) * 100;
+
+  progressBar.style.width = percentage + '%';
+  progressText.innerText = activeCards + ' / ' + totalCards + ' Expanded';
 }
-});
+
+cards.forEach(function(card) {
+  const header = card.querySelector('.header');
+  const content = card.querySelector('.content');
+
+  header.addEventListener('click', function() {
+    card.classList.toggle('active');
+
+    if (card.classList.contains('active')) {
+      content.style.maxHeight = content.scrollHeight + 'px';
+    } else {
+      content.style.maxHeight = null;
+    }
+
+    updateProgress();
+  });
 });
 </script>
 
 </body>
 </html>
+```
