@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<div class="chev">+</div>
+</div>
+<div class="content"><div class="inner">
+<div class="section"><h3>Objective</h3><p>Link asset records with operational documents and inspection history.</p></div>
+<div class="section"><h3>Talking Points</h3>
+<ul>
+<li>Show asset-centric document structure.</li>
+<li>Open inspection reports and P&IDs.</li>
+<li>Demonstrate clickable engineering drawings.</li>
+<li>Highlight lifecycle archiving.</li>
+</ul>
+</div>
+<div class="tip">This section resonates strongly with plant engineers and maintenance teams.</div>
+</div></div>
+</div>
+
+<div class="card">
+<div class="header">
+<div class="left">
+<div class="num">3</div>
+<div>
+<h2>Permit To Work Control</h2>
+<div class="meta"><div class="pill">PTW</div><div class="pill">8 MIN</div></div>
+</div>
+</div>
+<div class="chev">+</div>
+</div>
+<div class="content"><div class="inner">
+<div class="section"><h3>Objective</h3><p>Prevent unsafe work by enforcing mandatory document validation.</p></div>
+<div class="section"><h3>Talking Points</h3>
+<ul>
+<li>Demonstrate linked permits and procedures.</li>
+<li>Block approvals when documents are expired.</li>
+<li>Show digital approvals and escalation trails.</li>
+<li>Archive permit history automatically.</li>
+</ul>
+</div>
+<div class="tip">Permit-to-work governance is usually the emotional impact moment during the demo.</div>
+</div></div>
+</div>
+
+<div class="card">
+<div class="header">
+<div class="left">
+<div class="num">4</div>
+<div>
+<h2>Field Access & Mobile Control</h2>
+<div class="meta"><div class="pill">FIELD ACCESS</div><div class="pill">7 MIN</div></div>
+</div>
+</div>
+<div class="chev">+</div>
+</div>
+<div class="content"><div class="inner">
+<div class="section"><h3>Objective</h3><p>Ensure field teams always access the latest approved documents.</p></div>
+<div class="section"><h3>Talking Points</h3>
+<ul>
+<li>Demonstrate offline sync.</li>
+<li>Show superseded document warnings.</li>
+<li>Capture field observations with mobile devices.</li>
+<li>Synchronise updates in real time.</li>
+</ul>
+</div>
+<div class="tip">Emphasise remote-site reliability and operational safety improvements.</div>
+</div></div>
+</div>
+
+</div>
+
+<script>
+document.querySelectorAll('.card').forEach(card=>{
+const header=card.querySelector('.header');
+const content=card.querySelector('.content');
+header.addEventListener('click',()=>{
+card.classList.toggle('active');
+if(card.classList.contains('active')){
+content.style.maxHeight=content.scrollHeight+'px';
+}else{
+content.style.maxHeight=null;
+}
+});
+});
+</script>
+
+</body>
+</html>
